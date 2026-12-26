@@ -11,6 +11,8 @@ Bit a Bit Seguro - https://bitabitseguro.github.io/videos-con-ia/
    Solo el diseño de papel usa la imagen referencia.jpg.
 4. Abre hacer-video.bat, dentro de la carpeta de tu video. El resultado es video-1.mp4.
 5. ¿Falla algo? Anota todo, mándaselo a la IA en un solo mensaje y repite el paso 4. Así gastas menos cupo.
+6. ¿Quieres voz? Guárdala en la carpeta de tu video con el nombre voz (.wav, .m4a o .mp3) y repite el paso 4: se pega sola.
+   Puedes grabarla con el celular o generarla gratis en https://aistudio.google.com/generate-speech
 
 Para hacer otro video, abre otra vez armar-taller.bat y escribe otro nombre.
 

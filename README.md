@@ -42,3 +42,7 @@ python empaqueta.py
 Probado en Windows 11, también en uno recién instalado. En Mac y Linux no lo hemos probado. Usamos cuentas de prueba y de pago: con una gratis, el cupo puede bajar más rápido. No es un proyecto oficial de Google, Anthropic ni HyperFrames. Hecho con ayuda de Claude, de Anthropic.
 
 Canal: [Bit a Bit Seguro](https://www.youtube.com/@bitabitseguro)
+
+## Voz
+
+Guarda un audio llamado `voz` (.wav, .m4a o .mp3) en la carpeta de tu video y abre `hacer-video.bat`: se pega solo. Puedes grabarlo con el celular o generarlo gratis en [Google AI Studio](https://aistudio.google.com/generate-speech). La muestra `img/voz.mp3` se hizo ahí, con la voz Charon.
