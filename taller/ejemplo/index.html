@@ -1,0 +1,1184 @@
+<!doctype html>
+<html lang="es" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Pidió 3 panes y le hicieron 900</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --cream: #fff5de;
+        --cream-warm: #f6e6c2;
+        --teal: #1f7a70;
+        --teal-dark: #175c54;
+        --brick: #b84935;
+        --ink: #22160f;
+        --yellow: #ffd447;
+        --red: #d93b2b;
+        --green-code: #27a844;
+        --font-display: "Arial Black", "Segoe UI Black", "Trebuchet MS", system-ui, sans-serif;
+        --font-code: "Consolas", "Courier New", monospace;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #1a4d47;
+        font-family: var(--font-display);
+      }
+
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #1a4d47;
+      }
+
+      .clip {
+        position: absolute;
+        inset: 0;
+        width: 1080px;
+        height: 1920px;
+        pointer-events: none;
+      }
+
+      #stage-svg {
+        position: absolute;
+        inset: 0;
+        width: 1080px;
+        height: 1920px;
+        display: block;
+      }
+
+      /* Captions: >= 90px, white or yellow with thick dark border, safe zone y: 150..1570 */
+      .caption {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 980px;
+        text-align: center;
+        font-family: var(--font-display);
+        font-weight: 900;
+        line-height: 1.02;
+        letter-spacing: -0.02em;
+        color: #ffffff;
+        -webkit-text-stroke: 18px #1e130c;
+        paint-order: stroke fill;
+        filter: drop-shadow(0 10px 0 rgba(18, 10, 5, 0.55));
+        transform-origin: center center;
+        white-space: nowrap;
+      }
+
+      .caption.yellow {
+        color: var(--yellow);
+      }
+
+      .caption.lime {
+        color: #9eff6e;
+      }
+
+      #cap-s1 {
+        top: 1415px;
+        font-size: 98px;
+      }
+
+      #cap-s3 {
+        top: 1410px;
+        font-size: 112px;
+      }
+
+      #cap-s4 {
+        top: 1390px;
+        font-size: 88px;
+        line-height: 1.0;
+        white-space: normal;
+      }
+
+      #cap-s5 {
+        top: 1435px;
+        font-size: 102px;
+      }
+
+      /* Bread Counter Badge (placed over open brick wall below PEDIDOS sign, clear of window/moon & bear face) */
+      #counter-badge {
+        position: absolute;
+        left: 682px;
+        top: 498px;
+        min-width: 320px;
+        padding: 14px 28px 16px;
+        background: #1b4d3f;
+        border: 10px solid var(--cream);
+        border-radius: 30px;
+        box-shadow: 0 14px 24px rgba(15, 8, 4, 0.44);
+        text-align: center;
+        transform-origin: center center;
+      }
+
+      #counter-label {
+        font-family: var(--font-display);
+        font-size: 36px;
+        letter-spacing: 0.08em;
+        color: var(--cream-warm);
+        line-height: 1;
+        margin-bottom: 2px;
+      }
+
+      #counter-value {
+        font-family: var(--font-display);
+        font-size: 118px;
+        font-weight: 900;
+        line-height: 0.96;
+        color: var(--yellow);
+        -webkit-text-stroke: 12px #1c120b;
+        paint-order: stroke fill;
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Hanging Code Sheet (Scenes 4 & 5 — enlarged ~2x for phone readability, below bear chin) */
+      #code-sheet {
+        position: absolute;
+        left: 24px;
+        top: 946px;
+        width: 1032px;
+        background: #fff7e2;
+        border: 10px solid #fffdf5;
+        border-radius: 28px;
+        padding: 32px 24px 24px;
+        box-shadow:
+          0 0 0 6px #d6be8c inset,
+          0 20px 36px rgba(18, 10, 5, 0.5);
+        transform-origin: center top;
+      }
+
+      #code-tape {
+        position: absolute;
+        top: -28px;
+        left: 50%;
+        transform: translateX(-50%) rotate(-2deg);
+        width: 220px;
+        height: 46px;
+        background: rgba(217, 59, 43, 0.92);
+        border: 6px solid var(--cream);
+        border-radius: 8px;
+        box-shadow: 0 6px 10px rgba(0, 0, 0, 0.25);
+      }
+
+      #code-header {
+        font-family: var(--font-display);
+        font-size: 38px;
+        letter-spacing: 0.08em;
+        color: #7a4c2b;
+        margin-bottom: 8px;
+        text-transform: uppercase;
+      }
+
+      .code-line {
+        font-family: var(--font-code);
+        font-weight: 900;
+        font-size: 74px;
+        line-height: 1.15;
+        color: #211610;
+        white-space: pre;
+        letter-spacing: -0.03em;
+      }
+
+      .code-kw {
+        color: #b83b2c;
+      }
+
+      .code-fn {
+        color: #176c62;
+      }
+
+      #code-fix-wrap {
+        overflow: hidden;
+        height: 0;
+        opacity: 0;
+        margin-top: 0;
+      }
+
+      #code-fix-line {
+        display: block;
+        background: #dff8e2;
+        border: 6px solid #27a844;
+        border-radius: 16px;
+        padding: 4px 14px;
+        color: #106b27;
+        font-family: var(--font-code);
+        font-weight: 900;
+        font-size: 66px;
+        line-height: 1.14;
+        letter-spacing: -0.03em;
+        white-space: pre;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="20"
+      data-width="1080"
+      data-height="1920"
+    >
+      <!-- TRACK 0: Full 20s Bakery Stage + Character + Bread Layers (never empty) -->
+      <div id="scene-bg" class="clip" data-start="0" data-duration="20" data-track-index="0">
+        <svg id="stage-svg" viewBox="0 0 1080 1920" width="1080" height="1920" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <!-- Soft paper cutout drop shadow -->
+            <filter id="paper-shadow" x="-15%" y="-15%" width="135%" height="135%">
+              <feDropShadow dx="0" dy="9" stdDeviation="6" flood-color="#140a05" flood-opacity="0.34" />
+            </filter>
+            <filter id="paper-shadow-sm" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="6" stdDeviation="4" flood-color="#140a05" flood-opacity="0.3" />
+            </filter>
+            <filter id="paper-shadow-lg" x="-20%" y="-20%" width="145%" height="145%">
+              <feDropShadow dx="0" dy="14" stdDeviation="10" flood-color="#120904" flood-opacity="0.42" />
+            </filter>
+
+            <!-- Subtle halftone print pattern for paper texture on bear fur -->
+            <pattern id="halftone-fur" width="16" height="16" patternUnits="userSpaceOnUse">
+              <circle cx="4" cy="4" r="2.2" fill="#4f2c14" opacity="0.28" />
+              <circle cx="12" cy="12" r="2.2" fill="#4f2c14" opacity="0.28" />
+            </pattern>
+
+            <!-- Striped apron pattern -->
+            <pattern id="apron-stripes" width="28" height="28" patternUnits="userSpaceOnUse">
+              <rect width="28" height="28" fill="#f7ebd0" />
+              <rect x="0" y="0" width="11" height="28" fill="#e7d3aa" />
+            </pattern>
+
+            <!-- Oven mouth clip path -->
+            <clipPath id="oven-mouth-clip">
+              <path d="M 565 1245 L 565 1040 A 195 190 0 0 1 955 1040 L 955 1245 Z" />
+            </clipPath>
+
+            <!-- Night window clip path -->
+            <clipPath id="window-clip">
+              <rect x="82" y="198" width="252" height="340" rx="8" />
+            </clipPath>
+
+            <!-- Reusable 3 Paper-Cut Bread Shapes (10px visible cream border via 20px outer stroke) -->
+            <g id="bread-donut-def">
+              <circle cx="0" cy="0" r="54" fill="none" stroke="#fff5de" stroke-width="20" />
+              <circle cx="0" cy="0" r="54" fill="#e59736" />
+              <circle cx="0" cy="0" r="44" fill="none" stroke="#f5b858" stroke-width="10" opacity="0.6" />
+              <path d="M -30 -24 Q -6 -38 22 -24" fill="none" stroke="#ffe4a3" stroke-width="6" stroke-linecap="round" opacity="0.85" />
+              <circle cx="0" cy="0" r="19" fill="#fff5de" />
+              <circle cx="0" cy="0" r="11" fill="#5e361c" opacity="0.32" />
+            </g>
+
+            <g id="bread-baguette-def">
+              <rect x="-74" y="-34" width="148" height="68" rx="34" fill="none" stroke="#fff5de" stroke-width="20" />
+              <rect x="-74" y="-34" width="148" height="68" rx="34" fill="#e89c3b" />
+              <rect x="-64" y="-22" width="128" height="22" rx="11" fill="#f7bd63" opacity="0.45" />
+              <line x1="-42" y1="-18" x2="-22" y2="18" stroke="#fbe0a6" stroke-width="8" stroke-linecap="round" />
+              <line x1="-10" y1="-18" x2="10" y2="18" stroke="#fbe0a6" stroke-width="8" stroke-linecap="round" />
+              <line x1="22" y1="-18" x2="42" y2="18" stroke="#fbe0a6" stroke-width="8" stroke-linecap="round" />
+            </g>
+
+            <g id="bread-boule-def">
+              <ellipse cx="0" cy="0" rx="64" ry="48" fill="none" stroke="#fff5de" stroke-width="20" />
+              <ellipse cx="0" cy="0" rx="64" ry="48" fill="#e39232" />
+              <ellipse cx="0" cy="-10" rx="52" ry="26" fill="#f6b95c" opacity="0.42" />
+              <path d="M -34 -22 Q -22 0 -28 24" fill="none" stroke="#fde1a6" stroke-width="7" stroke-linecap="round" />
+              <path d="M -2 -28 Q 6 0 0 28" fill="none" stroke="#fde1a6" stroke-width="7" stroke-linecap="round" />
+              <path d="M 30 -22 Q 38 0 28 22" fill="none" stroke="#fde1a6" stroke-width="7" stroke-linecap="round" />
+            </g>
+          </defs>
+
+          <!-- BACK WALL: Green ceramic tile base -->
+          <rect x="0" y="0" width="1080" height="1250" fill="#1e6f66" />
+          <g id="green-tiles"></g>
+
+          <!-- NIGHT WINDOW (upper left) -->
+          <g id="night-window" filter="url(#paper-shadow)">
+            <rect x="64" y="180" width="288" height="376" rx="14" fill="#fff5de" />
+            <rect x="74" y="190" width="268" height="356" rx="10" fill="#5e3820" />
+            <g clip-path="url(#window-clip)">
+              <rect x="82" y="198" width="252" height="340" fill="#12213d" />
+              <!-- Subtle sky gradient band -->
+              <rect x="82" y="340" width="252" height="200" fill="#193055" opacity="0.65" />
+              <!-- Distant city silhouette -->
+              <path
+                d="M 82 540 L 82 440 L 118 440 L 118 410 L 154 410 L 154 452 L 188 452 L 188 386 L 228 386 L 228 430 L 266 430 L 266 404 L 304 404 L 304 446 L 334 446 L 334 540 Z"
+                fill="#0b1529"
+              />
+              <!-- Glowing Moon -->
+              <g id="window-moon">
+                <circle cx="258" cy="276" r="42" fill="#fff2b2" opacity="0.2" />
+                <circle cx="258" cy="276" r="30" fill="#fff1a8" />
+                <circle cx="272" cy="268" r="24" fill="#12213d" />
+              </g>
+              <!-- Stars -->
+              <circle class="win-star" cx="122" cy="246" r="5" fill="#fff6d6" />
+              <circle class="win-star" cx="176" cy="234" r="3.5" fill="#fff6d6" />
+              <circle class="win-star" cx="144" cy="316" r="4.5" fill="#fff6d6" />
+              <circle class="win-star" cx="204" cy="340" r="3.5" fill="#fff6d6" />
+              <circle class="win-star" cx="298" cy="348" r="4" fill="#fff6d6" />
+              <circle class="win-star" cx="118" cy="378" r="3.5" fill="#fff6d6" />
+            </g>
+            <!-- Wooden Mullions -->
+            <rect x="200" y="190" width="16" height="356" fill="#5e3820" />
+            <rect x="74" y="362" width="268" height="16" fill="#5e3820" />
+            <!-- Window sill -->
+            <rect x="52" y="546" width="312" height="24" rx="8" fill="#fff5de" />
+            <rect x="60" y="551" width="296" height="14" rx="5" fill="#704427" />
+          </g>
+
+          <!-- RED BRICK OVEN (right side & center back) -->
+          <g id="brick-oven" filter="url(#paper-shadow-lg)">
+            <!-- Cream paper outline behind brick chimney & oven body -->
+            <path
+              d="M 416 1245 L 416 740 Q 416 610 530 570 L 530 0 L 1080 0 L 1080 1245 Z"
+              fill="#fff5de"
+            />
+            <!-- Terracotta main body -->
+            <path
+              d="M 426 1245 L 426 746 Q 426 620 540 580 L 540 0 L 1080 0 L 1080 1245 Z"
+              fill="#b84935"
+            />
+            <!-- Individual bricks generated deterministically in JS -->
+            <g id="oven-bricks"></g>
+
+            <!-- Cream arch trim around oven mouth -->
+            <path d="M 538 1245 L 538 1038 A 222 216 0 0 1 982 1038 L 982 1245 Z" fill="#f7e8c4" />
+            <!-- Dark oven cavity -->
+            <path d="M 565 1245 L 565 1040 A 195 190 0 0 1 955 1040 L 955 1245 Z" fill="#2d140e" />
+
+            <!-- Oven Fire (clipped inside oven mouth, animated continuously) -->
+            <g clip-path="url(#oven-mouth-clip)">
+              <rect x="565" y="1090" width="390" height="160" fill="#ff7b1c" opacity="0.16" />
+              <g id="oven-flames">
+                <!-- Back orange tongues -->
+                <path class="flame-back" d="M 595 1255 Q 618 1110 648 1255 Z" fill="#ec5e15" />
+                <path class="flame-back" d="M 650 1255 Q 690 1055 732 1255 Z" fill="#f26b1d" />
+                <path class="flame-back" d="M 720 1255 Q 765 1020 812 1255 Z" fill="#f26b1d" />
+                <path class="flame-back" d="M 795 1255 Q 840 1068 880 1255 Z" fill="#ec5e15" />
+                <path class="flame-back" d="M 862 1255 Q 896 1115 928 1255 Z" fill="#f26b1d" />
+                <!-- Mid amber tongues -->
+                <path class="flame-mid" d="M 632 1255 Q 666 1118 698 1255 Z" fill="#ffa126" />
+                <path class="flame-mid" d="M 702 1255 Q 752 1085 796 1255 Z" fill="#ffad33" />
+                <path class="flame-mid" d="M 782 1255 Q 828 1112 868 1255 Z" fill="#ffa126" />
+                <!-- Inner bright yellow tongues -->
+                <path class="flame-front" d="M 684 1255 Q 716 1152 746 1255 Z" fill="#ffe24d" />
+                <path class="flame-front" d="M 744 1255 Q 778 1138 812 1255 Z" fill="#ffeb66" />
+              </g>
+              <!-- Glowing ember bed -->
+              <rect x="560" y="1232" width="400" height="22" fill="#ffd94a" opacity="0.6" />
+            </g>
+
+            <!-- Oven ledge -->
+            <rect x="505" y="1232" width="510" height="32" rx="10" fill="#fff5de" />
+            <rect x="515" y="1240" width="490" height="16" rx="6" fill="#7d3023" />
+          </g>
+
+          <!-- HANGING SIGN: «PEDIDOS 3» (safe zone y: 196..455) -->
+          <g id="pedidos-sign" filter="url(#paper-shadow-lg)">
+            <!-- Hanging cords -->
+            <line x1="650" y1="0" x2="650" y2="210" stroke="#fff5de" stroke-width="14" />
+            <line x1="650" y1="0" x2="650" y2="210" stroke="#3a2315" stroke-width="7" />
+            <line x1="870" y1="0" x2="870" y2="210" stroke="#fff5de" stroke-width="14" />
+            <line x1="870" y1="0" x2="870" y2="210" stroke="#3a2315" stroke-width="7" />
+            <!-- Sign board -->
+            <rect x="580" y="196" width="360" height="260" rx="28" fill="#fff5de" />
+            <rect x="594" y="210" width="332" height="232" rx="20" fill="#1b4d3f" />
+            <!-- Yellow header -->
+            <text
+              x="760"
+              y="286"
+              text-anchor="middle"
+              fill="#ffd447"
+              font-family="Arial Black, Segoe UI Black, sans-serif"
+              font-size="54"
+              font-weight="900"
+              letter-spacing="2"
+            >PEDIDOS</text>
+            <!-- Flip card -->
+            <rect x="668" y="302" width="184" height="122" rx="16" fill="#fff6df" />
+            <line x1="668" y1="363" x2="852" y2="363" stroke="#dfcaa0" stroke-width="4" />
+            <!-- Digit layers for deterministic crisp flipping -->
+            <g id="sign-digit-wrap">
+              <text
+                id="sign-digit"
+                x="760"
+                y="404"
+                text-anchor="middle"
+                fill="#d93b2b"
+                font-family="Arial Black, Segoe UI Black, sans-serif"
+                font-size="112"
+                font-weight="900"
+              >3</text>
+            </g>
+          </g>
+
+          <!-- CHECKERED FLOOR (perspective cream & green tiles) -->
+          <g id="checkered-floor"></g>
+
+          <!-- BACK BREAD PILE LAYER (behind bear lower body/arms if needed) -->
+          <g id="bread-back-layer"></g>
+
+          <!-- BEAR BAKER LOWER BODY (legs, torso, apron) -->
+          <g id="bear-rig" filter="url(#paper-shadow-lg)">
+            <g id="bear-breathe">
+              <!-- LEGS (separate pivoting groups) -->
+              <g id="bear-leg-left">
+                <path d="M 332 1340 L 424 1340 L 424 1430 Q 424 1456 392 1456 L 320 1456 Q 296 1456 300 1432 Z" fill="none" stroke="#fff5de" stroke-width="20" stroke-linejoin="round" />
+                <path d="M 332 1340 L 424 1340 L 424 1430 Q 424 1456 392 1456 L 320 1456 Q 296 1456 300 1432 Z" fill="#6b4022" />
+                <ellipse cx="358" cy="1444" rx="52" ry="12" fill="#523018" />
+              </g>
+              <g id="bear-leg-right">
+                <path d="M 488 1340 L 580 1340 L 612 1432 Q 616 1456 592 1456 L 520 1456 Q 488 1456 488 1430 Z" fill="none" stroke="#fff5de" stroke-width="20" stroke-linejoin="round" />
+                <path d="M 488 1340 L 580 1340 L 612 1432 Q 616 1456 592 1456 L 520 1456 Q 488 1456 488 1430 Z" fill="#6b4022" />
+                <ellipse cx="554" cy="1444" rx="52" ry="12" fill="#523018" />
+              </g>
+
+              <!-- TORSO & STRIPED CREAM APRON -->
+              <g id="bear-torso">
+                <ellipse cx="456" cy="1172" rx="206" ry="204" fill="none" stroke="#fff5de" stroke-width="20" />
+                <ellipse cx="456" cy="1172" rx="206" ry="204" fill="#7a4c2b" />
+                <ellipse cx="456" cy="1172" rx="206" ry="204" fill="url(#halftone-fur)" />
+
+                <!-- Apron straps -->
+                <path d="M 340 976 L 352 1080 M 572 976 L 560 1080" stroke="#f7ebd0" stroke-width="26" stroke-linecap="round" />
+                <!-- Apron body -->
+                <path
+                  d="M 336 1030 L 576 1030 C 608 1110 618 1215 604 1330 Q 456 1368 308 1330 C 294 1215 304 1110 336 1030 Z"
+                  fill="none"
+                  stroke="#fff5de"
+                  stroke-width="14"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M 336 1030 L 576 1030 C 608 1110 618 1215 604 1330 Q 456 1368 308 1330 C 294 1215 304 1110 336 1030 Z"
+                  fill="url(#apron-stripes)"
+                />
+                <!-- Teal front pocket with gold button -->
+                <rect x="394" y="1172" width="124" height="90" rx="18" fill="#1f7a70" stroke="#185e56" stroke-width="5" />
+                <circle cx="456" cy="1217" r="24" fill="#f0b941" stroke="#fff5de" stroke-width="5" />
+              </g>
+            </g>
+          </g>
+
+          <!-- FLYING & BOUNCING BREADS (Scene 2: 3–8s) — behind bear head & face! -->
+          <g id="bread-pop-layer"></g>
+
+          <!-- AVALANCHE BREADS (Scene 3: 8–13s, piles up to bear's neck, ALWAYS behind head!) -->
+          <g id="bread-pile-layer"></g>
+
+          <!-- BEAR UPPER BODY (arms, head, face, chef hat — ALWAYS in front of breads!) -->
+          <g id="bear-upper-rig" filter="url(#paper-shadow-lg)">
+            <g id="bear-upper-breathe">
+              <!-- LEFT ARM (viewer's left, pivots at shoulder 290, 1020) -->
+              <g id="bear-arm-left">
+                <path d="M 304 1025 C 240 1050 176 1110 156 1185 C 142 1236 196 1258 228 1218 C 254 1186 286 1138 334 1094 Z" fill="none" stroke="#fff5de" stroke-width="20" stroke-linejoin="round" />
+                <path d="M 304 1025 C 240 1050 176 1110 156 1185 C 142 1236 196 1258 228 1218 C 254 1186 286 1138 334 1094 Z" fill="#7a4c2b" />
+                <!-- Paw pad -->
+                <circle cx="188" cy="1205" r="24" fill="#c9935b" opacity="0.65" />
+              </g>
+
+              <!-- RIGHT ARM (viewer's right — waving arm! pivots at shoulder 622, 1020) -->
+              <g id="bear-arm-right">
+                <path d="M 608 1025 C 674 1050 738 1110 758 1185 C 772 1236 718 1258 686 1218 C 660 1186 628 1138 578 1094 Z" fill="none" stroke="#fff5de" stroke-width="20" stroke-linejoin="round" />
+                <path d="M 608 1025 C 674 1050 738 1110 758 1185 C 772 1236 718 1258 686 1218 C 660 1186 628 1138 578 1094 Z" fill="#7a4c2b" />
+                <!-- Paw pad -->
+                <circle cx="724" cy="1205" r="24" fill="#c9935b" opacity="0.65" />
+              </g>
+
+              <!-- HEAD GROUP (pivots at neck 456, 955) -->
+              <g id="bear-head">
+                <!-- Round Ears -->
+                <circle cx="326" cy="726" r="56" fill="none" stroke="#fff5de" stroke-width="20" />
+                <circle cx="326" cy="726" r="56" fill="#7a4c2b" />
+                <circle cx="326" cy="726" r="28" fill="#c9935b" />
+
+                <circle cx="586" cy="726" r="56" fill="none" stroke="#fff5de" stroke-width="20" />
+                <circle cx="586" cy="726" r="56" fill="#7a4c2b" />
+                <circle cx="586" cy="726" r="28" fill="#c9935b" />
+
+                <!-- Main Head Oval -->
+                <ellipse cx="456" cy="836" rx="158" ry="142" fill="none" stroke="#fff5de" stroke-width="20" />
+                <ellipse cx="456" cy="836" rx="158" ry="142" fill="#7a4c2b" />
+                <ellipse cx="456" cy="836" rx="158" ry="142" fill="url(#halftone-fur)" />
+
+                <!-- Light Snout -->
+                <ellipse cx="456" cy="872" rx="76" ry="62" fill="#d9a870" />
+                <!-- Dark Nose -->
+                <ellipse cx="456" cy="842" rx="28" ry="20" fill="#2b1a10" />
+                <ellipse cx="448" cy="835" rx="9" ry="5" fill="#6b4b38" opacity="0.65" />
+
+                <!-- Eyebrows -->
+                <path id="brow-left" d="M 366 766 Q 396 752 426 766" fill="none" stroke="#3d2211" stroke-width="14" stroke-linecap="round" />
+                <path id="brow-right" d="M 486 766 Q 516 752 546 766" fill="none" stroke="#3d2211" stroke-width="14" stroke-linecap="round" />
+
+                <!-- EYES (open + pupils that look at oven/sign + blink + happy sleeping curves) -->
+                <g id="bear-eye-left">
+                  <ellipse cx="396" cy="798" rx="23" ry="25" fill="#fffaf0" />
+                  <g id="pupil-left">
+                    <circle cx="396" cy="800" r="12" fill="#1e130c" />
+                    <circle cx="392" cy="794" r="4.5" fill="#ffffff" />
+                  </g>
+                </g>
+                <g id="bear-eye-right">
+                  <ellipse cx="516" cy="798" rx="23" ry="25" fill="#fffaf0" />
+                  <g id="pupil-right">
+                    <circle cx="516" cy="800" r="12" fill="#1e130c" />
+                    <circle cx="512" cy="794" r="4.5" fill="#ffffff" />
+                  </g>
+                </g>
+
+                <!-- Closed happy/sleep eyes (hidden until sleeping/blinking) -->
+                <path id="bear-sleep-left" d="M 372 802 Q 396 824 420 802" fill="none" stroke="#24150c" stroke-width="12" stroke-linecap="round" opacity="0" />
+                <path id="bear-sleep-right" d="M 492 802 Q 516 824 540 802" fill="none" stroke="#24150c" stroke-width="12" stroke-linecap="round" opacity="0" />
+
+                <!-- Cheeks blush (happy sleep) -->
+                <ellipse id="cheek-left" cx="352" cy="866" rx="24" ry="14" fill="#e56b55" opacity="0.22" />
+                <ellipse id="cheek-right" cx="560" cy="866" rx="24" ry="14" fill="#e56b55" opacity="0.22" />
+
+                <!-- MOUTH STATES -->
+                <g id="bear-mouth">
+                  <!-- Friendly smile (Scenes 1, 2, 5) -->
+                  <path id="mouth-smile" d="M 426 888 Q 456 918 486 888" fill="none" stroke="#2b1a10" stroke-width="11" stroke-linecap="round" />
+                  <!-- Surprised open mouth (Scenes 3 & 4) -->
+                  <g id="mouth-shock" opacity="0">
+                    <ellipse cx="456" cy="902" rx="34" ry="30" fill="#5e1919" stroke="#2b1a10" stroke-width="8" />
+                    <path d="M 432 914 Q 456 900 480 914 Q 456 932 432 914 Z" fill="#e06060" />
+                  </g>
+                </g>
+
+                <!-- TALL CHEF HAT (top reaches y ~ 495) -->
+                <g id="bear-hat">
+                  <path
+                    d="M 358 674 C 314 662 296 604 338 564 C 350 524 402 498 456 508 C 510 498 562 524 574 564 C 616 604 598 662 554 674 Z"
+                    fill="none"
+                    stroke="#fff5de"
+                    stroke-width="20"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M 358 674 C 314 662 296 604 338 564 C 350 524 402 498 456 508 C 510 498 562 524 574 564 C 616 604 598 662 554 674 Z"
+                    fill="#f8efd8"
+                  />
+                  <!-- Hat folds -->
+                  <path d="M 392 556 Q 388 614 398 662" fill="none" stroke="#e4d6b5" stroke-width="8" stroke-linecap="round" />
+                  <path d="M 456 544 Q 456 604 456 662" fill="none" stroke="#e4d6b5" stroke-width="8" stroke-linecap="round" />
+                  <path d="M 520 556 Q 524 614 514 662" fill="none" stroke="#e4d6b5" stroke-width="8" stroke-linecap="round" />
+                  <!-- Teal hat band -->
+                  <rect x="342" y="662" width="228" height="44" rx="16" fill="none" stroke="#fff5de" stroke-width="18" />
+                  <rect x="342" y="662" width="228" height="44" rx="16" fill="#1f7a70" />
+                  <rect x="356" y="672" width="200" height="10" rx="5" fill="#2d9e91" opacity="0.55" />
+                </g>
+              </g>
+            </g>
+          </g>
+
+          <!-- SLEEPING "Zzz" (Scene 5: 17–20s) -->
+          <g id="sleep-zzz" opacity="0">
+            <text
+              id="zzz-1"
+              x="252"
+              y="625"
+              fill="#ffd447"
+              stroke="#1f140c"
+              stroke-width="14"
+              paint-order="stroke fill"
+              font-family="Arial Black, Segoe UI Black, sans-serif"
+              font-size="74"
+              font-weight="900"
+            >Z</text>
+            <text
+              id="zzz-2"
+              x="196"
+              y="550"
+              fill="#fff5de"
+              stroke="#1f140c"
+              stroke-width="12"
+              paint-order="stroke fill"
+              font-family="Arial Black, Segoe UI Black, sans-serif"
+              font-size="60"
+              font-weight="900"
+            >z</text>
+            <text
+              id="zzz-3"
+              x="152"
+              y="490"
+              fill="#ffd447"
+              stroke="#1f140c"
+              stroke-width="10"
+              paint-order="stroke fill"
+              font-family="Arial Black, Segoe UI Black, sans-serif"
+              font-size="48"
+              font-weight="900"
+            >z</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- TRACK 1: Scene 1 (0–3s) — «Pidió 3 panes» -->
+      <div id="scene-1" class="clip" data-start="0" data-duration="3" data-track-index="1">
+        <div id="cap-s1" class="caption yellow">Pidió 3 panes</div>
+      </div>
+
+      <!-- TRACK 2: Scene 2 (3–8s) — Counter rising 1, 2, 3, 4, 5... -->
+      <div id="scene-2" class="clip" data-start="3" data-duration="5" data-track-index="2">
+        <!-- Counter lives inside track 2/3 shared overlay below so it runs continuously 3–13s -->
+      </div>
+
+      <!-- SHARED COUNTER BADGE (3–13s) -->
+      <div id="scene-counter" class="clip" data-start="3" data-duration="10" data-track-index="6">
+        <div id="counter-badge">
+          <div id="counter-label">PANES</div>
+          <div id="counter-value">1</div>
+        </div>
+      </div>
+
+      <!-- TRACK 3: Scene 3 (8–13s) — «¡900 panes!» -->
+      <div id="scene-3" class="clip" data-start="8" data-duration="5" data-track-index="3">
+        <div id="cap-s3" class="caption yellow">¡900 panes!</div>
+      </div>
+
+      <!-- TRACK 4: Scene 4 (13–17s) — «Nadie resta los pedidos» -->
+      <div id="scene-4" class="clip" data-start="13" data-duration="4" data-track-index="4">
+        <div id="cap-s4" class="caption">Nadie resta<br />los pedidos</div>
+      </div>
+
+      <!-- TRACK 5: Scene 5 (17–20s) — «Ahora sí para» -->
+      <div id="scene-5" class="clip" data-start="17" data-duration="3" data-track-index="5">
+        <div id="cap-s5" class="caption lime">Ahora sí para</div>
+      </div>
+
+      <!-- SHARED CODE SHEET (13–20s, green line enters at 17s) -->
+      <div id="scene-code" class="clip" data-start="13" data-duration="7" data-track-index="7">
+        <div id="code-sheet">
+          <div id="code-tape"></div>
+          <div id="code-header">Orden del oso:</div>
+          <div class="code-line"><span class="code-kw">while</span> (pedidos &gt; 0) {</div>
+          <div class="code-line">  <span class="code-fn">hornear</span>()</div>
+          <div id="code-fix-wrap">
+            <span id="code-fix-line">pedidos = pedidos - 1</span>
+          </div>
+          <div class="code-line">}</div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        const SVG_NS = "http://www.w3.org/2000/svg";
+
+        function el(tag, attrs, parent) {
+          const node = document.createElementNS(SVG_NS, tag);
+          for (const [k, v] of Object.entries(attrs || {})) {
+            node.setAttribute(k, String(v));
+          }
+          if (parent) parent.appendChild(node);
+          return node;
+        }
+
+        // 1. Deterministic Green Wall Tiles
+        const tileGroup = document.getElementById("green-tiles");
+        const tileColors = ["#247b70", "#1c685f", "#2a887c", "#1f7268"];
+        const tileW = 86;
+        const tileH = 112;
+        for (let row = 0; row < 12; row++) {
+          for (let col = 0; col < 7; col++) {
+            const idx = (row * 5 + col * 3) % tileColors.length;
+            const x = col * (tileW + 8) - 24;
+            const y = row * (tileH + 8) - 18;
+            el(
+              "rect",
+              {
+                x,
+                y,
+                width: tileW,
+                height: tileH,
+                rx: 8,
+                fill: tileColors[idx],
+                stroke: "#e8d8b3",
+                "stroke-width": 4,
+              },
+              tileGroup
+            );
+            // subtle highlight strip
+            el(
+              "rect",
+              {
+                x: x + 8,
+                y: y + 8,
+                width: tileW - 16,
+                height: 12,
+                rx: 5,
+                fill: "#4aa69a",
+                opacity: 0.25,
+              },
+              tileGroup
+            );
+          }
+        }
+
+        // 2. Deterministic Red Bricks on Oven
+        const brickGroup = document.getElementById("oven-bricks");
+        const brickShades = ["#a63d2c", "#cc583f", "#923324", "#be4d36", "#d46346"];
+        for (let row = 0; row < 20; row++) {
+          const y = row * 64 + 6;
+          const offset = (row % 2) * 52;
+          const startX = y < 580 ? 548 : 434;
+          for (let col = -1; col < 8; col++) {
+            const bx = startX + col * 108 + offset;
+            if (bx + 96 < startX || bx > 1080) continue;
+            const shade = brickShades[(row * 7 + col * 3 + 21) % brickShades.length];
+            const bw = Math.min(96, 1080 - bx);
+            if (bw < 18) continue;
+            el(
+              "rect",
+              {
+                x: bx,
+                y,
+                width: bw,
+                height: 50,
+                rx: 6,
+                fill: shade,
+                opacity: 0.92,
+              },
+              brickGroup
+            );
+          }
+        }
+
+        // 3. Deterministic Perspective Checkered Floor (y: 1245..1920)
+        const floorGroup = document.getElementById("checkered-floor");
+        const rowsY = [1245, 1300, 1368, 1456, 1572, 1726, 1920];
+        const cols = 8;
+        for (let r = 0; r < rowsY.length - 1; r++) {
+          const y0 = rowsY[r];
+          const y1 = rowsY[r + 1];
+          const t0 = (y0 - 1245) / 675;
+          const t1 = (y1 - 1245) / 675;
+          const span0 = 1140 + t0 * 960;
+          const span1 = 1140 + t1 * 960;
+          const left0 = 540 - span0 / 2;
+          const left1 = 540 - span1 / 2;
+          for (let c = 0; c < cols; c++) {
+            const x00 = left0 + (c / cols) * span0;
+            const x01 = left0 + ((c + 1) / cols) * span0;
+            const x11 = left1 + ((c + 1) / cols) * span1;
+            const x10 = left1 + (c / cols) * span1;
+            const isCream = (r + c) % 2 === 0;
+            el(
+              "polygon",
+              {
+                points: `${x00.toFixed(1)},${y0} ${x01.toFixed(1)},${y0} ${x11.toFixed(1)},${y1} ${x10.toFixed(1)},${y1}`,
+                fill: isCream ? "#f5e6c4" : "#1d6b62",
+                stroke: isCream ? "#efe0bc" : "#195e56",
+                "stroke-width": 1.5,
+              },
+              floorGroup
+            );
+          }
+        }
+        // Baseboard line where wall meets floor
+        el("rect", { x: 0, y: 1236, width: 1080, height: 14, fill: "#fff5de" }, floorGroup);
+        el("rect", { x: 0, y: 1242, width: 1080, height: 8, fill: "#4e2e1a" }, floorGroup);
+
+        // 4. Deterministic Pseudo-Random Helper (no Math.random!)
+        function pseudo(i, salt) {
+          const x = Math.sin(i * 127.1 + salt * 311.7) * 43758.5453123;
+          return x - Math.floor(x);
+        }
+
+        const breadIds = ["#bread-donut-def", "#bread-baguette-def", "#bread-boule-def"];
+
+        function createBread(parent, id, typeIdx, scale, rot) {
+          const g = el("g", { id, filter: "url(#paper-shadow-sm)" }, parent);
+          el("use", { href: breadIds[typeIdx % 3] }, g);
+          gsap.set(g, { scale, rotation: rot, transformOrigin: "0px 0px" });
+          return g;
+        }
+
+        // 5. Scene 2 Popping Breads (14 deterministic breads arcing out of oven)
+        const popLayer = document.getElementById("bread-pop-layer");
+        const popSpecs = [
+          { t: 3.05, tx: 660, ty: 1345, r: -18, type: 0, s: 0.92 },
+          { t: 3.42, tx: 810, ty: 1365, r: 16, type: 1, s: 0.95 },
+          { t: 3.80, tx: 540, ty: 1385, r: -10, type: 2, s: 0.92 },
+          { t: 4.18, tx: 930, ty: 1390, r: 22, type: 0, s: 0.96 },
+          { t: 4.55, tx: 220, ty: 1360, r: -24, type: 1, s: 0.94 },
+          { t: 4.90, tx: 330, ty: 1395, r: 12, type: 2, s: 0.96 },
+          { t: 5.25, tx: 730, ty: 1410, r: -14, type: 1, s: 1.0 },
+          { t: 5.58, tx: 145, ty: 1415, r: 28, type: 0, s: 0.96 },
+          { t: 5.92, tx: 875, ty: 1435, r: -20, type: 2, s: 1.0 },
+          { t: 6.24, tx: 465, ty: 1425, r: 15, type: 0, s: 0.98 },
+          { t: 6.56, tx: 625, ty: 1445, r: -8, type: 1, s: 1.02 },
+          { t: 6.88, tx: 980, ty: 1435, r: 30, type: 1, s: 0.95 },
+          { t: 7.18, tx: 265, ty: 1445, r: -16, type: 0, s: 1.0 },
+          { t: 7.48, tx: 785, ty: 1455, r: 18, type: 2, s: 1.04 },
+        ];
+        const popEls = popSpecs.map((spec, idx) => {
+          const b = createBread(popLayer, `pop-bread-${idx}`, spec.type, spec.s, 0);
+          gsap.set(b, { x: 760, y: 1150, opacity: 0, scale: 0.35 });
+          return b;
+        });
+
+        // 6. Scene 3 Avalanche Pile (68 deterministic breads piling up to the bear's neck, always behind head!)
+        const pileLayer = document.getElementById("bread-pile-layer");
+        const pileSpecs = [];
+        // Fill rows from bottom (y=1620) up to bear's neck (y=985)
+        const pileRows = [
+          { y: 1620, count: 9 },
+          { y: 1515, count: 9 },
+          { y: 1410, count: 9 },
+          { y: 1305, count: 9 },
+          { y: 1200, count: 8 },
+          { y: 1110, count: 8 },
+          { y: 1030, count: 8 },
+          { y: 985, count: 8 },
+        ];
+        let pIdx = 0;
+        pileRows.forEach((row, rNum) => {
+          for (let c = 0; c < row.count; c++) {
+            const xBase = 55 + (c / (row.count - 1)) * 970;
+            const x = xBase + (pseudo(pIdx, 1) - 0.5) * 84;
+            const y = row.y + (pseudo(pIdx, 2) - 0.5) * 44;
+            // On the very top row near the bear's face (x: 330..580), push breads slightly lower or to sides
+            let finalY = y;
+            if (rNum >= 6 && x > 320 && x < 590) {
+              finalY += 56;
+            }
+            const rot = (pseudo(pIdx, 3) - 0.5) * 90;
+            const scale = 0.88 + pseudo(pIdx, 4) * 0.32;
+            const type = (pIdx + rNum) % 3;
+            const t = 8.0 + rNum * 0.34 + pseudo(pIdx, 5) * 0.45;
+            pileSpecs.push({ x, y: finalY, rot, scale, type, t });
+            pIdx++;
+          }
+        });
+
+        const pileEls = pileSpecs.map((spec, i) => {
+          const b = createBread(pileLayer, `pile-bread-${i}`, spec.type, spec.scale, spec.rot - 25);
+          gsap.set(b, { x: spec.x, y: -140, opacity: 0 });
+          return b;
+        });
+
+        // 7. GSAP Master Timeline (single paused timeline, 20 seconds exact)
+        const tl = gsap.timeline({ paused: true });
+
+        // Set explicit transform origins for joint-based character animation
+        gsap.set("#bear-breathe", { svgOrigin: "456 1440" });
+        gsap.set("#bear-upper-breathe", { svgOrigin: "456 1440" });
+        gsap.set("#bear-head", { svgOrigin: "456 960" });
+        gsap.set("#bear-hat", { svgOrigin: "456 685" });
+        gsap.set("#bear-arm-left", { svgOrigin: "305 1045" });
+        gsap.set("#bear-arm-right", { svgOrigin: "608 1045" });
+        gsap.set("#bear-leg-left", { svgOrigin: "372 1350" });
+        gsap.set("#bear-leg-right", { svgOrigin: "540 1350" });
+        gsap.set("#bear-eye-left", { svgOrigin: "396 798" });
+        gsap.set("#bear-eye-right", { svgOrigin: "516 798" });
+        gsap.set("#pedidos-sign", { svgOrigin: "760 0" });
+        gsap.set("#sign-digit-wrap", { svgOrigin: "760 363" });
+        gsap.set("#oven-flames .flame-back", { svgOrigin: "760 1255" });
+        gsap.set("#oven-flames .flame-mid", { svgOrigin: "760 1255" });
+        gsap.set("#oven-flames .flame-front", { svgOrigin: "760 1255" });
+
+        // --- CONTINUOUS AMBIENT MOTION (0s to 20s, deterministic) ---
+
+        // Bear breathing gently across all 20s (lower & upper synced)
+        for (let t = 0; t < 20; t += 1.6) {
+          tl.to(["#bear-breathe", "#bear-upper-breathe"], { scaleY: 1.028, scaleX: 0.985, duration: 0.8, ease: "sine.inOut" }, t);
+          tl.to(["#bear-breathe", "#bear-upper-breathe"], { scaleY: 1.0, scaleX: 1.0, duration: 0.8, ease: "sine.inOut" }, t + 0.8);
+        }
+
+        // Bear blinking deterministically (stops blinking when asleep at 17.5s)
+        [1.1, 3.7, 6.3, 9.2, 11.8, 14.4].forEach((bt) => {
+          tl.to(["#bear-eye-left", "#bear-eye-right"], { scaleY: 0.08, duration: 0.09, ease: "power2.in" }, bt);
+          tl.to(["#bear-eye-left", "#bear-eye-right"], { scaleY: 1.0, duration: 0.11, ease: "power2.out" }, bt + 0.09);
+        });
+
+        // Dancing oven fire across all 20s
+        for (let t = 0; t < 20; t += 0.5) {
+          const step = Math.round(t * 2);
+          const sBack = step % 2 === 0 ? 1.12 : 0.92;
+          const sMid = step % 2 === 0 ? 0.9 : 1.16;
+          const sFront = step % 3 === 0 ? 1.2 : 0.88;
+          const sk = step % 2 === 0 ? 5 : -5;
+          tl.to("#oven-flames .flame-back", { scaleY: sBack, skewX: sk, duration: 0.48, ease: "sine.inOut" }, t);
+          tl.to("#oven-flames .flame-mid", { scaleY: sMid, skewX: -sk * 0.8, duration: 0.48, ease: "sine.inOut" }, t);
+          tl.to("#oven-flames .flame-front", { scaleY: sFront, skewX: sk * 0.6, duration: 0.48, ease: "sine.inOut" }, t);
+        }
+
+        // Subtle star twinkle in night window
+        for (let t = 0; t < 20; t += 2.0) {
+          tl.to(".win-star", { opacity: 0.45, duration: 1.0, ease: "sine.inOut", stagger: 0.12 }, t);
+          tl.to(".win-star", { opacity: 1.0, duration: 1.0, ease: "sine.inOut", stagger: 0.12 }, t + 1.0);
+        }
+
+        // Gentle sign sway at start
+        tl.fromTo(
+          "#pedidos-sign",
+          { rotation: -3 },
+          { rotation: 2.5, duration: 1.4, ease: "sine.inOut" },
+          0
+        );
+        tl.to("#pedidos-sign", { rotation: -1.5, duration: 1.6, ease: "sine.inOut" }, 1.4);
+        tl.to("#pedidos-sign", { rotation: 0, duration: 1.2, ease: "power2.out" }, 3.0);
+
+        // --- SCENE 1 (0–3s): Bear waves paw warmly + «Pidió 3 panes» ---
+        tl.fromTo(
+          "#cap-s1",
+          { scale: 0.35, opacity: 0, y: 36 },
+          { scale: 1, opacity: 1, y: 0, duration: 0.55, ease: "back.out(1.8)" },
+          0.12
+        );
+        // Raise right paw and wave happily
+        tl.to("#bear-arm-right", { rotation: -118, duration: 0.5, ease: "back.out(1.6)" }, 0.25);
+        tl.to("#bear-arm-right", { rotation: -92, duration: 0.32, ease: "sine.inOut" }, 0.78);
+        tl.to("#bear-arm-right", { rotation: -124, duration: 0.32, ease: "sine.inOut" }, 1.1);
+        tl.to("#bear-arm-right", { rotation: -92, duration: 0.32, ease: "sine.inOut" }, 1.42);
+        tl.to("#bear-arm-right", { rotation: -122, duration: 0.32, ease: "sine.inOut" }, 1.74);
+        tl.to("#bear-arm-right", { rotation: 0, duration: 0.55, ease: "bounce.out" }, 2.15);
+
+        // Playful head tilt
+        tl.to("#bear-head", { rotation: -5, duration: 0.5, ease: "back.out(1.5)" }, 0.3);
+        tl.to("#bear-head", { rotation: 4, duration: 0.7, ease: "sine.inOut" }, 1.1);
+        tl.to("#bear-head", { rotation: 0, duration: 0.5, ease: "power2.out" }, 2.2);
+
+        // Fade Scene 1 caption cleanly right before 3s
+        tl.to("#cap-s1", { scale: 0.85, opacity: 0, duration: 0.2, ease: "power2.in" }, 2.78);
+
+        // --- SCENE 2 (3–8s): Breads pop out of oven in curved arcs & bounce + Counter rises ---
+        tl.fromTo(
+          "#counter-badge",
+          { scale: 0.2, opacity: 0, y: -40 },
+          { scale: 1, opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.9)" },
+          3.0
+        );
+
+        const counterObj = { val: 1 };
+        const counterEl = document.getElementById("counter-value");
+        tl.set(counterEl, { textContent: "1" }, 3.0);
+
+        popSpecs.forEach((spec, idx) => {
+          const b = popEls[idx];
+          const t0 = spec.t;
+          const peakY = 670 + (idx % 3) * 65;
+
+          // Fade/pop in at oven mouth
+          tl.to(b, { opacity: 1, scale: spec.s, duration: 0.12, ease: "power1.out" }, t0);
+          // Horizontal arc travel
+          tl.to(b, { x: spec.tx, rotation: spec.r + 360 * (idx % 2 === 0 ? 1 : -1), duration: 0.92, ease: "power1.out" }, t0);
+          // Vertical rise to peak then bounce down to floor!
+          tl.to(b, { y: peakY, duration: 0.38, ease: "power2.out" }, t0);
+          tl.to(b, { y: spec.ty, duration: 0.58, ease: "bounce.out" }, t0 + 0.38);
+
+          // Bump counter up with a cute bounce
+          const nextNum = idx + 1;
+          tl.set(counterEl, { textContent: String(nextNum) }, t0 + 0.08);
+          tl.fromTo(
+            "#counter-badge",
+            { scale: 1.16 },
+            { scale: 1.0, duration: 0.24, ease: "back.out(2)" },
+            t0 + 0.08
+          );
+
+          // Bear watches the oven each time a bread pops out!
+          if (idx !== 5 && idx !== 11) {
+            tl.to(["#pupil-left", "#pupil-right"], { x: 8, y: 4, duration: 0.12, ease: "power2.out" }, t0);
+            tl.to("#bear-head", { rotation: 8 + (idx % 2) * 3, duration: 0.18, ease: "back.out(1.6)" }, t0);
+            tl.to(["#pupil-left", "#pupil-right"], { x: 1, y: 7, duration: 0.16, ease: "sine.inOut" }, t0 + 0.2);
+          }
+        });
+
+        // Bear glances UP at the «PEDIDOS 3» sign while it refuses to drop!
+        [4.95, 7.18].forEach((st) => {
+          tl.to("#bear-head", { rotation: 11, y: -6, duration: 0.22, ease: "back.out(1.8)" }, st);
+          tl.to(["#pupil-left", "#pupil-right"], { x: 8, y: -9, duration: 0.16, ease: "power2.out" }, st);
+          tl.to(["#brow-left", "#brow-right"], { y: -10, duration: 0.18, ease: "back.out(2)" }, st);
+          tl.to("#pedidos-sign", { rotation: -4, duration: 0.18, ease: "power2.out" }, st + 0.05);
+          tl.to("#pedidos-sign", { rotation: 0, duration: 0.3, ease: "elastic.out(1, 0.5)" }, st + 0.23);
+          tl.to(["#brow-left", "#brow-right"], { y: 0, duration: 0.2, ease: "power2.out" }, st + 0.45);
+          tl.to("#bear-head", { y: 0, duration: 0.2, ease: "power2.out" }, st + 0.45);
+        });
+
+        // --- SCENE 3 (8–13s): Avalanche up to bear's neck, screaming face, arms waving, counter -> 900 ---
+        // Swap mouth to shocked open mouth & lift brows
+        tl.to("#mouth-smile", { opacity: 0, duration: 0.15 }, 8.0);
+        tl.to("#mouth-shock", { opacity: 1, duration: 0.15 }, 8.05);
+        tl.to("#brow-left", { y: -12, rotation: -14, duration: 0.2, ease: "back.out(2)" }, 8.0);
+        tl.to("#brow-right", { y: -12, rotation: 14, duration: 0.2, ease: "back.out(2)" }, 8.0);
+
+        // Rain breads deterministically from top into pile up to bear's neck
+        pileSpecs.forEach((spec, i) => {
+          const b = pileEls[i];
+          tl.set(b, { opacity: 1 }, spec.t);
+          tl.to(
+            b,
+            {
+              y: spec.y,
+              rotation: spec.rot,
+              duration: 0.72,
+              ease: "bounce.out",
+            },
+            spec.t
+          );
+        });
+
+        // Bear waves both arms frantically in panic (8–13s)
+        tl.to("#bear-arm-left", { rotation: 120, duration: 0.28, ease: "back.out(2)" }, 8.05);
+        tl.to("#bear-arm-right", { rotation: -120, duration: 0.28, ease: "back.out(2)" }, 8.05);
+        for (let t = 8.35; t < 12.6; t += 0.36) {
+          const up = Math.round((t - 8.35) / 0.36) % 2 === 0;
+          tl.to("#bear-arm-left", { rotation: up ? 96 : 132, duration: 0.18, ease: "sine.inOut" }, t);
+          tl.to("#bear-arm-right", { rotation: up ? -96 : -132, duration: 0.18, ease: "sine.inOut" }, t);
+          tl.to("#bear-head", { rotation: up ? -7 : 7, duration: 0.18, ease: "sine.inOut" }, t);
+          tl.to("#bear-hat", { y: up ? -10 : 0, duration: 0.18, ease: "sine.inOut" }, t);
+        }
+
+        // Counter rockets from 14 up to 900!
+        counterObj.val = 14;
+        tl.to(
+          counterObj,
+          {
+            val: 900,
+            duration: 3.8,
+            ease: "power2.inOut",
+            onUpdate: function () {
+              counterEl.textContent = String(Math.round(counterObj.val));
+            },
+          },
+          8.0
+        );
+        tl.to("#counter-value", { color: "#ff5c47", duration: 0.25 }, 11.4);
+        tl.fromTo(
+          "#counter-badge",
+          { scale: 1.0 },
+          { scale: 1.16, duration: 0.22, ease: "back.out(2.2)" },
+          11.75
+        );
+        tl.to("#counter-badge", { scale: 1.04, duration: 0.25, ease: "power2.out" }, 11.97);
+
+        // Big cartoon JUMP SCARE when counter hits 900!
+        tl.to(["#bear-rig", "#bear-upper-rig"], { y: -74, duration: 0.18, ease: "power2.out" }, 11.75);
+        tl.to("#bear-hat", { y: -42, duration: 0.22, ease: "power2.out" }, 11.75);
+        tl.to(["#bear-eye-left", "#bear-eye-right"], { scale: 1.24, duration: 0.14, ease: "back.out(2)" }, 11.75);
+        tl.to(["#bear-rig", "#bear-upper-rig"], { y: 0, duration: 0.52, ease: "bounce.out" }, 11.93);
+        tl.to("#bear-hat", { y: 0, duration: 0.48, ease: "bounce.out" }, 11.97);
+        tl.to(["#bear-eye-left", "#bear-eye-right"], { scale: 1.0, duration: 0.3, ease: "power2.out" }, 12.25);
+        tl.to(["#bear-rig", "#bear-upper-rig"], { x: -12, duration: 0.06, ease: "none" }, 11.78);
+        tl.to(["#bear-rig", "#bear-upper-rig"], { x: 12, duration: 0.06, ease: "none" }, 11.84);
+        tl.to(["#bear-rig", "#bear-upper-rig"], { x: -7, duration: 0.06, ease: "none" }, 11.90);
+        tl.to(["#bear-rig", "#bear-upper-rig"], { x: 0, duration: 0.08, ease: "power2.out" }, 11.96);
+
+        // Big caption: «¡900 panes!»
+        tl.fromTo(
+          "#cap-s3",
+          { scale: 0.2, opacity: 0, y: 40 },
+          { scale: 1, opacity: 1, y: 0, duration: 0.45, ease: "elastic.out(1, 0.55)" },
+          8.35
+        );
+        tl.to("#cap-s3", { scale: 1.08, duration: 0.22, ease: "sine.inOut" }, 11.8);
+        tl.to("#cap-s3", { scale: 1.0, duration: 0.22, ease: "sine.inOut" }, 12.02);
+        tl.to("#cap-s3", { opacity: 0, scale: 0.85, duration: 0.2, ease: "power2.in" }, 12.78);
+        tl.to("#counter-badge", { opacity: 0, scale: 0.7, duration: 0.22, ease: "power2.in" }, 12.78);
+
+        // --- SCENE 4 (13–17s): Recipe/Code Sheet enters + «Nadie resta los pedidos» ---
+        // Lift head slightly so full bear chin & face stay cleanly above the huge code sheet
+        tl.to("#bear-head", { rotation: 0, y: -42, duration: 0.35, ease: "power2.out" }, 13.0);
+        tl.to("#bear-hat", { y: 0, duration: 0.3, ease: "bounce.out" }, 13.0);
+        tl.to("#bear-arm-left", { rotation: 108, duration: 0.45, ease: "power2.out" }, 13.0);
+        tl.to("#bear-arm-right", { rotation: -108, duration: 0.45, ease: "power2.out" }, 13.0);
+
+        tl.fromTo(
+          "#code-sheet",
+          { y: 520, rotation: -5, scale: 0.86, opacity: 0 },
+          { y: 0, rotation: -1, scale: 1, opacity: 1, duration: 0.65, ease: "back.out(1.45)" },
+          13.0
+        );
+        tl.fromTo(
+          "#cap-s4",
+          { scale: 0.35, opacity: 0, y: 36 },
+          { scale: 1, opacity: 1, y: 0, duration: 0.5, ease: "back.out(1.7)" },
+          13.3
+        );
+        // Bear looks up at the sign while it wobbles — STILL 3!
+        tl.to(["#pupil-left", "#pupil-right"], { x: 8, y: -9, duration: 0.16, ease: "power2.out" }, 14.2);
+        tl.to("#bear-head", { rotation: 10, duration: 0.24, ease: "back.out(1.8)" }, 14.2);
+        tl.to("#pedidos-sign", { rotation: -6, duration: 0.2, ease: "power2.out" }, 14.3);
+        tl.to("#pedidos-sign", { rotation: 5, duration: 0.24, ease: "sine.inOut" }, 14.5);
+        tl.to("#pedidos-sign", { rotation: 0, duration: 0.35, ease: "elastic.out(1, 0.5)" }, 14.74);
+        tl.to(["#pupil-left", "#pupil-right"], { x: 0, y: 0, duration: 0.25, ease: "power2.out" }, 15.4);
+        tl.to("#bear-head", { rotation: 0, duration: 0.3, ease: "power2.out" }, 15.4);
+
+        tl.to("#cap-s4", { opacity: 0, scale: 0.86, duration: 0.18, ease: "power2.in" }, 16.78);
+
+        // --- SCENE 5 (17–20s): Green line added, sign flips 3 -> 2 -> 1 -> 0, bear sleeps happily! ---
+        tl.to(
+          "#code-fix-wrap",
+          { height: 96, opacity: 1, marginTop: 8, duration: 0.45, ease: "back.out(1.6)" },
+          17.0
+        );
+        tl.fromTo(
+          "#code-fix-line",
+          { x: -80, scale: 0.9 },
+          { x: 0, scale: 1, duration: 0.45, ease: "back.out(1.8)" },
+          17.0
+        );
+        tl.to("#code-sheet", { rotation: 0, duration: 0.4, ease: "power2.out" }, 17.0);
+
+        // Caption: «Ahora sí para»
+        tl.fromTo(
+          "#cap-s5",
+          { scale: 0.3, opacity: 0, y: 32 },
+          { scale: 1, opacity: 1, y: 0, duration: 0.48, ease: "back.out(1.8)" },
+          17.15
+        );
+
+        // Sign flips down: 3 -> 2 -> 1 -> 0
+        const signDigitEl = document.getElementById("sign-digit");
+        function flipDigit(newVal, atTime) {
+          tl.to("#sign-digit-wrap", { scaleY: 0.05, duration: 0.12, ease: "power2.in" }, atTime);
+          tl.set(signDigitEl, { textContent: String(newVal), fill: newVal === 0 ? "#27a844" : "#d93b2b" }, atTime + 0.12);
+          tl.to("#sign-digit-wrap", { scaleY: 1, duration: 0.22, ease: "back.out(2.2)" }, atTime + 0.12);
+          tl.fromTo("#pedidos-sign", { rotation: -4 }, { rotation: 0, duration: 0.36, ease: "elastic.out(1, 0.5)" }, atTime + 0.12);
+        }
+        flipDigit(2, 17.35);
+        flipDigit(1, 17.92);
+        flipDigit(0, 18.48);
+
+        // Bear relaxes arms, closes eyes happily, smiles, tilts head to sleep
+        tl.to("#bear-arm-left", { rotation: 10, duration: 0.55, ease: "bounce.out" }, 17.4);
+        tl.to("#bear-arm-right", { rotation: -10, duration: 0.55, ease: "bounce.out" }, 17.4);
+        tl.to("#mouth-shock", { opacity: 0, duration: 0.2 }, 17.55);
+        tl.to("#mouth-smile", { opacity: 1, duration: 0.2 }, 17.65);
+        tl.to(["#bear-eye-left", "#bear-eye-right"], { opacity: 0, duration: 0.18 }, 17.65);
+        tl.to(["#bear-sleep-left", "#bear-sleep-right"], { opacity: 1, duration: 0.2 }, 17.7);
+        tl.to("#brow-left", { y: 4, rotation: 6, duration: 0.35, ease: "power2.out" }, 17.65);
+        tl.to("#brow-right", { y: 4, rotation: -6, duration: 0.35, ease: "power2.out" }, 17.65);
+        tl.to(["#cheek-left", "#cheek-right"], { opacity: 0.65, duration: 0.4 }, 17.7);
+        tl.to("#bear-head", { rotation: -11, y: -32, duration: 0.7, ease: "sine.inOut" }, 18.0);
+
+        // Floating Zzz animation
+        tl.to("#sleep-zzz", { opacity: 1, duration: 0.25 }, 18.2);
+        tl.fromTo("#zzz-1", { y: 14, scale: 0.5, opacity: 0 }, { y: -12, scale: 1, opacity: 1, duration: 0.85, ease: "back.out(1.6)" }, 18.2);
+        tl.fromTo("#zzz-2", { y: 18, scale: 0.45, opacity: 0 }, { y: -16, scale: 1, opacity: 1, duration: 0.85, ease: "back.out(1.6)" }, 18.5);
+        tl.fromTo("#zzz-3", { y: 20, scale: 0.4, opacity: 0 }, { y: -22, scale: 1, opacity: 1, duration: 0.85, ease: "back.out(1.6)" }, 18.8);
+
+        // Ensure timeline spans full 20.0s
+        tl.to({}, { duration: 0.01 }, 19.99);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["main"] = tl;
+        tl.seek(0);
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,32 @@
+Quiero un video vertical animado de 20 segundos: «Pidió 3 panes y le hicieron 900». Es para personas que nunca han programado.
+
+Mira referencia.jpg, mi imagen de ejemplo. Copia su estilo, sus colores y su personaje. No uses la imagen dentro del video.
+
+QUÉ PASA
+El personaje principal es un oso panadero, con gorro de chef y delantal.
+0 a 3 s. Panadería de noche. El oso está frente al horno encendido y saluda con una pata. Arriba cuelga un letrero: «PEDIDOS 3». Texto: «Pidió 3 panes».
+3 a 8 s. Del horno salen panes, uno tras otro. Cada pan salta en curva y cae al piso con rebote. Un contador grande sube: 1, 2, 3, 4, 5... El letrero sigue en 3.
+8 a 13 s. Llueven panes y se amontonan hasta el cuello del oso, que abre la boca y mueve los brazos. El contador corre hasta 900. Texto: «¡900 panes!».
+13 a 17 s. Entra una hoja con la orden del oso, en letra de código: while (pedidos > 0) { hornear() }. Texto: «Nadie resta los pedidos».
+17 a 20 s. En la hoja entra una línea verde: pedidos = pedidos - 1. El letrero baja 3, 2, 1, 0 y el oso se duerme feliz. Texto: «Ahora sí para».
+
+CÓMO SE VE
+- Técnica: papel recortado: cada pieza es un SVG con una sombra suave, como cartulina pegada en capas.
+- Colores: verde azulado, rojo ladrillo, dorado, café y crema.
+- Trazo: borde crema de 10 píxeles alrededor de cada pieza.
+- Letra: muy gruesa, blanca o amarilla, con borde oscuro.
+- Movimiento: con rebote. El personaje respira y parpadea, y siempre hay algo que se mueve al fondo.
+- El personaje principal ocupa la mitad del alto. Cabeza, brazos, piernas, ojos y boca son piezas separadas.
+- Nada le tapa la cara al personaje, y ningún texto ni contador tapa otra cosa.
+- Si aparece una hoja o una pantalla, ocupa casi todo el ancho, con letra de 60 píxeles o más.
+- Textos de 90 píxeles o más. Nada importante en los 150 píxeles de arriba ni en los 350 de abajo.
+- El lugar se ve desde el segundo cero y nunca queda la pantalla vacía.
+
+REGLAS TÉCNICAS
+- Entrega un solo archivo, index.html, que reemplaza al de esta plantilla de HyperFrames. Dibuja todo en SVG.
+- Conserva el div raíz con id="root", data-composition-id="main", data-start="0", data-width="1080" y data-height="1920", y pon data-duration="20".
+- Cada escena es un div con class="clip", data-start, data-duration y data-track-index.
+- La letra puede venir de Google Fonts.
+- Anima solo con GSAP 3.15 desde cdn.jsdelivr.net, en una sola línea de tiempo pausada: const tl = gsap.timeline({ paused: true }); y regístrala con window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl;
+- Nada de Math.random, relojes del sistema, setTimeout ni animaciones CSS: cada segundo debe verse siempre igual.
+- No instales nada, no uses otras herramientas y no hagas el MP4. Solo escribe el archivo.

@@ -1,0 +1,20 @@
+﻿TALLER DE VIDEOS CON IA
+Bit a Bit Seguro - https://bitabitseguro.github.io/videos-con-ia/
+
+1. Abre armar-taller.bat con doble clic. Instala lo que falte, crea la carpeta de tu video y hace un video de prueba.
+   Windows avisa porque el archivo viene de internet. Antes de aceptar puedes leerlo: clic derecho, Editar.
+2. Abre la carpeta de tu video y cambia la historia de pedido.txt por la tuya. No toques las reglas técnicas.
+   En la carpeta pedidos hay otros diseños: papel, pixel, tiza y minimal.
+3. Dale el pedido a la IA:
+   Gemini: en Antigravity elige la carpeta de tu video, pega el pedido y envíalo. El archivo queda en su sitio.
+   Claude: en claude.ai pega el pedido, descarga index.html y reemplaza el que está en la carpeta de tu video.
+   Solo el diseño de papel usa la imagen referencia.jpg.
+4. Abre hacer-video.bat, dentro de la carpeta de tu video. El resultado es video-1.mp4.
+5. ¿Falla algo? Anota todo, mándaselo a la IA en un solo mensaje y repite el paso 4. Así gastas menos cupo.
+
+Para hacer otro video, abre otra vez armar-taller.bat y escribe otro nombre.
+
+Qué instala: Node.js y FFmpeg con winget, y HyperFrames 0.10.75 con npx. Para quitarlos: Configuración, Aplicaciones.
+La descarga de HyperFrames queda en la carpeta .cache de tu usuario.
+Los datos de uso de HyperFrames van apagados.
+Probado en Windows 11. No es un proyecto oficial de Google, Anthropic ni HyperFrames.

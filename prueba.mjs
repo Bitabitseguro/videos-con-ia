@@ -1,0 +1,7 @@
+// node prueba.mjs -> escribe los pedidos del taller y comprueba que el instalador, la página y los pedidos coincidan
+import { readFileSync as lee, writeFileSync as escribe, existsSync } from "node:fs"; import assert from "node:assert"; import { arma, DISENOS, HISTORIA, CAMPOS } from "./pedido.js";
+for (const [k, d] of Object.entries(DISENOS)) { assert.equal(d.datos.length, 5, k); const t = arma(HISTORIA, d.datos, d.foto); CAMPOS.forEach(c => assert(t.includes(`- ${c}: `))); assert(!/undefined|\n\n\n/.test(t), k); escribe(`taller/pedidos/${k}.txt`, t.replaceAll("\n", "\r\n")); }
+const otra = arma({ idea: "Mi gato pide comida", publico: "niños", personaje: "un gato", escenas: "0 a 20 s. Maúlla." }, DISENOS.tiza.datos); assert(!/oso|pan[es]*\b|panader/i.test(otra), "al cambiar la historia queda algo del oso");
+const html = existsSync("index.html") ? lee("index.html", "utf8") : ""; for (const [, r] of html.matchAll(/(?:src|href|poster)="((?!https?:|#|mailto:)[^"]+)"/g)) assert(r.includes("${") || existsSync(r), "falta " + r); for (const k of Object.keys(DISENOS)) for (const x of ["mp4", "webp"]) assert(existsSync(`img/${k}.${x}`), k);
+for (const f of ["taller/armar-taller.bat", "taller/plantilla/hacer-video.bat"]) { const b = lee(f, "utf8"); assert(b.includes("\r\n") && !/[^\r]\n/.test(b), f + " necesita saltos de Windows"); assert(b.includes("hyperframes@0.10.75"), f); }
+console.log("todo coincide");
